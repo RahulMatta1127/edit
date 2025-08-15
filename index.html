@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Gallery</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #1a1a1a;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        background-color: #ff4c4c;
+        padding: 15px;
+        margin: 0;
+    }
+    .category-buttons {
+        margin: 20px 0;
+    }
+    button {
+        background-color: #ff4c4c;
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+    button:hover {
+        background-color: #ff1f1f;
+    }
+    .video-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+    }
+    .video-card {
+        background-color: #2a2a2a;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 300px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .video-card:hover {
+        transform: scale(1.05);
+    }
+    .video-card img {
+        width: 100%;
+        height: auto;
+    }
+    .video-card span {
+        display: block;
+        padding: 10px;
+    }
+    /* Lightbox */
+    .lightbox {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    .lightbox video {
+        max-width: 90%;
+        max-height: 90%;
+    }
+</style>
+</head>
+<body>
+
+<h1>My Video Gallery</h1>
+
+<div class="category-buttons">
+    <button onclick="filterVideos('all')">All</button>
+    <button onclick="filterVideos('short')">Shorts</button>
+    <button onclick="filterVideos('gaming')">Gaming</button>
+    <button onclick="filterVideos('learning')">Learning</button>
+</div>
+
+<div class="video-container" id="videoContainer">
+    <!-- Short Video -->
+    <div class="video-card" data-category="short" onclick="openLightbox('https://www.w3schools.com/html/mov_bbb.mp4')">
+       <iframe width="260" height="315" src="https://www.youtube.com/embed/CYv_KhoVOPE?si=KKIf_k7boqbfcjbZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <span>Short Video</span>
+    </div>
+
+    <!-- Gaming Video -->
+    <div class="video-card" data-category="gaming" onclick="openLightbox('https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4')">
+        <iframe width="260" height="315" src="https://www.youtube.com/embed/GyO1MtLhyt0?si=0Uzkb2Hx0FVjBTvI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <span>Gaming Video</span>
+    </div>
+
+    <!-- Learning Video -->
+    <div class="video-card" data-category="learning" onclick="openLightbox('https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4')">
+      <iframe width="260" height="315" src="https://www.youtube.com/embed/F1xGY5mtfxI?si=4Ay0oMYn93B9nzSd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <span>Learning Video</span>
+    </div>
+
+    <!-- Another Short Video -->
+    <div class="video-card" data-category="short" onclick="openLightbox('https://www.w3schools.com/html/movie.mp4')">
+      <iframe width="260" height="315" src="https://www.youtube.com/embed/w_ZUNMDWb1E?si=rO2UT99GtjbxjP1H" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <span>Short Clip 2</span>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <video id="lightboxVideo" controls></video>
+</div>
+
+<script>
+    function filterVideos(category) {
+        let cards = document.querySelectorAll('.video-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function openLightbox(videoSrc) {
+        document.getElementById('lightboxVideo').src = videoSrc;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+        document.getElementById('lightboxVideo').pause();
+    }
+</script>
+
+</body>
+</html>
